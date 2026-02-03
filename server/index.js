@@ -213,6 +213,12 @@ app.delete('/api/admin/users/:id', authenticate, isAdmin, async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Aura Backend operational on port ${PORT}`);
-});
+// Start Server (Only in Dev or if not running as serverless)
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Aura Backend operational on port ${PORT}`);
+        console.log(`Command Center: http://localhost:${PORT}`);
+    });
+}
+
+export default app;
