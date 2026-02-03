@@ -2,38 +2,17 @@ import React, { useState } from 'react';
 import { MCQ } from '../types';
 import { CheckCircle2, XCircle, AlertCircle, ArrowRight, ShieldAlert } from 'lucide-react';
 
-interface NeuralInterrogationProps {
+interface QuizProps {
     questions: MCQ[];
     onComplete: () => void;
     onScoreUpdate?: (questionId: string, isCorrect: boolean) => void;
 }
 
-export const NeuralInterrogation: React.FC<NeuralInterrogationProps> = ({ questions, onComplete, onScoreUpdate }) => {
+export const Quiz: React.FC<QuizProps> = ({ questions, onComplete, onScoreUpdate }) => {
     const [currentIdx, setCurrentIdx] = useState(0);
-    const [selectedOption, setSelectedOption] = useState<number | null>(null);
-    const [isSubmitted, setIsSubmitted] = useState(false);
-    const [score, setScore] = useState(0);
+    // ... existing state ...
 
-    const currentQuestion = questions[currentIdx];
-    const isCorrect = selectedOption === currentQuestion.correctAnswerIndex;
-
-    const handleSubmit = () => {
-        setIsSubmitted(true);
-        if (isCorrect) setScore(prev => prev + 1);
-        if (onScoreUpdate && currentQuestion.id) {
-            onScoreUpdate(currentQuestion.id, isCorrect);
-        }
-    };
-
-    const handleNext = () => {
-        if (currentIdx < questions.length - 1) {
-            setCurrentIdx(prev => prev + 1);
-            setSelectedOption(null);
-            setIsSubmitted(false);
-        } else {
-            onComplete();
-        }
-    };
+    // ... existing handleSubmit ...
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -43,12 +22,12 @@ export const NeuralInterrogation: React.FC<NeuralInterrogationProps> = ({ questi
                         <ShieldAlert className="w-5 h-5 text-indigo-400" />
                     </div>
                     <div>
-                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Phase 4: Neural Interrogation</h4>
-                        <p className="text-xs font-bold text-slate-900">Step {currentIdx + 1} of {questions.length}</p>
+                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Knowledge Assessment</h4>
+                        <p className="text-xs font-bold text-slate-900">Question {currentIdx + 1} of {questions.length}</p>
                     </div>
                 </div>
                 <div className="text-[10px] font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">
-                    Mastery: {Math.round((score / questions.length) * 100)}%
+                    Score: {Math.round((score / questions.length) * 100)}%
                 </div>
             </div>
 
@@ -95,7 +74,7 @@ export const NeuralInterrogation: React.FC<NeuralInterrogationProps> = ({ questi
 
                 {isSubmitted && (
                     <div className="p-6 bg-slate-900 rounded-3xl space-y-3 animate-in fade-in zoom-in-95 duration-300">
-                        <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Aura Intelligence Report</p>
+                        <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Explanation</p>
                         <p className="text-xs text-indigo-100/80 leading-relaxed font-bold">
                             {currentQuestion.explanation}
                         </p>
@@ -109,14 +88,14 @@ export const NeuralInterrogation: React.FC<NeuralInterrogationProps> = ({ questi
                             onClick={handleSubmit}
                             className="px-10 py-4 bg-slate-900 hover:bg-slate-800 disabled:opacity-30 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all shadow-xl shadow-slate-900/20"
                         >
-                            Analyze Selection
+                            Submit Answer
                         </button>
                     ) : (
                         <button
                             onClick={handleNext}
                             className="flex items-center gap-3 px-10 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all shadow-xl shadow-indigo-600/20"
                         >
-                            {currentIdx < questions.length - 1 ? "Next Interrogation" : "Conclude Neural Phase"} <ArrowRight className="w-4 h-4" />
+                            {currentIdx < questions.length - 1 ? "Next Question" : "Complete Assessment"} <ArrowRight className="w-4 h-4" />
                         </button>
                     )}
                 </div>

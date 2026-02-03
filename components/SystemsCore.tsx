@@ -18,9 +18,9 @@ export const SystemsCore: React.FC<SystemsCoreProps> = ({ template }) => {
                         <div className="relative z-10 inline-flex p-4 bg-indigo-500/20 rounded-2xl mb-2">
                             <Layers className="w-8 h-8 text-indigo-400" />
                         </div>
-                        <h3 className="relative z-10 text-3xl font-black text-white uppercase tracking-tighter">Neural Pattern Drill</h3>
+                        <h3 className="relative z-10 text-3xl font-black text-white uppercase tracking-tighter">Pattern Reconstruction</h3>
                         <p className="relative z-10 text-slate-400 max-w-2xl text-lg leading-relaxed font-medium">
-                            Reconstruct the core boilerplate from memory. <span className="text-indigo-400">Tactical recall</span> is the difference between passing and failing an elite interview.
+                            Reconstruct the core boilerplate from memory. <span className="text-indigo-400">Active recall</span> is the difference between passing and failing an elite interview.
                         </p>
                     </div>
 
@@ -32,7 +32,7 @@ export const SystemsCore: React.FC<SystemsCoreProps> = ({ template }) => {
                             <div className="w-3 h-3 rounded-full bg-slate-700"></div>
                         </div>
                         <pre className="relative z-10 whitespace-pre-wrap text-indigo-300">
-                            {template || `# Neural Lock phase.\n# Pattern reconstruction protocol...`}
+                            {template || `# Memorization Phase.\n# Pattern reconstruction...`}
                         </pre>
                         <Code className="absolute -bottom-8 -right-8 w-40 h-40 text-slate-800 opacity-20" />
                     </div>
@@ -43,7 +43,7 @@ export const SystemsCore: React.FC<SystemsCoreProps> = ({ template }) => {
                             <ShieldCheck className="w-6 h-6 text-white" />
                         </div>
                         <div className="space-y-1">
-                            <p className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Mastery Protocol</p>
+                            <p className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Mastery Guidelines</p>
                             <p className="text-sm text-indigo-700/80 leading-relaxed font-bold">
                                 Physically type every line in your local IDE. Do not copy-paste. This builds muscle memory for complex recursion and pointer manipulation.
                             </p>

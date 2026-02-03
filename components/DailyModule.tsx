@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Day, Problem, AnkiCard } from '../types';
-import { NeuralInterrogation } from './NeuralInterrogation';
+import { Quiz } from './Quiz';
 import {
   ShieldCheck,
   Code,
@@ -53,7 +53,7 @@ const PulseStyles = () => (
   `}</style>
 );
 
-interface TodayMissionProps {
+interface DailyModuleProps {
   day: Day;
   isCompleted: boolean;
   activeSubtask: number;
@@ -68,176 +68,74 @@ interface TodayMissionProps {
 
 const Flashcard: React.FC<{ card: AnkiCard }> = ({ card }) => {
   const [showAnswer, setShowAnswer] = useState(false);
+
   return (
-    <div className={`group relative bg-white border-2 rounded-[2.5rem] p-10 transition-all duration-500 hover:shadow-2xl ${showAnswer ? 'border-indigo-500/30 ring-4 ring-indigo-500/5' : 'border-slate-100 hover:border-slate-200'}`}>
-      <div className="space-y-8 relative z-10">
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <BrainCircuit className="w-4 h-4 text-indigo-500" />
-            <span className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Neural Probe</span>
-          </div>
-          <p className="text-xl font-black text-slate-900 leading-tight uppercase tracking-tighter italic">"{card.question}"</p>
+    <button
+      onClick={() => setShowAnswer(!showAnswer)}
+      className={`text-left w-full group relative bg-white border-2 rounded-[2.5rem] p-10 transition-all duration-500 hover:shadow-2xl ${showAnswer ? 'border-indigo-500/30 ring-4 ring-indigo-500/5' : 'border-slate-100 hover:border-slate-200'
+        }`}
+    >
+      <div className="space-y-4">
+        <div className="flex justify-between items-start gap-4">
+          <h4 className="text-lg font-black text-slate-900 uppercase tracking-tight leading-snug">
+            {card.question}
+          </h4>
+          <span className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-colors ${showAnswer ? 'bg-indigo-50 text-indigo-600 border-indigo-100' : 'bg-slate-50 text-slate-400 border-slate-100'
+            }`}>
+            {showAnswer ? 'Answer Revealed' : 'Tap to Reveal'}
+          </span>
         </div>
 
-        {showAnswer ? (
-          <div className="space-y-4 animate-in fade-in slide-in-from-top-4 duration-500 pt-6 border-t border-slate-100">
-            <div className="flex items-center gap-2 mb-2">
-              <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-              <span className="text-[9px] font-black text-emerald-600 uppercase tracking-widest leading-none">Verified Intelligence</span>
-            </div>
-            <p className="text-base font-bold text-slate-500 leading-relaxed italic border-l-4 border-indigo-500/20 pl-6">
+        {showAnswer && (
+          <div className="pt-6 border-t border-slate-100 animate-in fade-in slide-in-from-top-2 duration-300">
+            <p className="text-base text-slate-600 font-medium leading-relaxed">
               {card.answer}
             </p>
-            <button
-              onClick={() => setShowAnswer(false)}
-              className="mt-6 flex items-center gap-3 text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-slate-900 transition-colors"
-            >
-              <EyeOff className="w-4 h-4" /> Reset Probe
-            </button>
           </div>
-        ) : (
-          <button
-            onClick={() => setShowAnswer(true)}
-            className="w-full group/btn flex items-center justify-between px-8 py-5 bg-slate-900 rounded-2xl transition-all hover:bg-indigo-600 hover:scale-[1.02] shadow-xl overflow-hidden relative"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/5 to-white/0 -translate-x-full group-hover/btn:animate-[shimmer_2s_infinite]" />
-            <span className="text-[10px] font-black text-white uppercase tracking-[0.2em] relative z-10">Infiltrate Answer</span>
-            <Zap className="w-4 h-4 text-indigo-400 fill-indigo-400 group-hover:rotate-12 transition-transform relative z-10" />
-          </button>
         )}
       </div>
-    </div>
+    </button>
   );
 };
 
 const Day0Manuscript: React.FC<{ day: Day }> = ({ day }) => {
-  const [activeChapter, setActiveChapter] = useState(0);
-
   return (
-    <div className="space-y-16">
-      {/* Chapter Selection - Vertical/Horizontal Hybrid Sidebar */}
-      <div className="flex flex-col lg:flex-row gap-12">
-        <div className="lg:w-1/4 space-y-4">
-          <div className="flex items-center gap-3 mb-6">
-            <BookOpen className="w-5 h-5 text-indigo-500" />
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Manuscript Index</span>
-          </div>
-          <div className="grid grid-cols-4 lg:grid-cols-1 gap-2">
-            {day.logicBrief.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveChapter(i)}
-                className={`flex items-center gap-4 px-6 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all border ${activeChapter === i
-                  ? 'bg-slate-900 border-slate-900 text-white shadow-xl translate-x-1 lg:translate-x-2'
-                  : 'bg-white border-slate-100 text-slate-400 hover:border-slate-200'
-                  }`}
-              >
-                <span className={`w-5 h-5 rounded-lg flex items-center justify-center text-[8px] ${activeChapter === i ? 'bg-indigo-600' : 'bg-slate-100'}`}>{i + 1}</span>
-                <span className="hidden lg:inline text-left leading-none truncate">Section 0{i + 1}</span>
-              </button>
-            ))}
-          </div>
+    <div className="space-y-12">
+      <div className="bg-slate-900 rounded-[3rem] p-12 text-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 p-12 opacity-10">
+          <Code className="w-64 h-64 text-indigo-400" />
         </div>
-
-        {/* Immersive Reader View */}
-        <div className="lg:w-3/4 relative">
-          <div className="absolute -left-20 top-20 hidden lg:block opacity-10 select-none">
-            <span className="text-[120px] font-black text-slate-900 uppercase tracking-tighter rotate-90 origin-top-left -translate-y-full">SECTION 0{activeChapter + 1}</span>
+        <div className="relative z-10 space-y-6">
+          <div className="inline-flex items-center gap-3 px-4 py-2 bg-indigo-500/20 rounded-xl border border-indigo-500/30">
+            <ShieldCheck className="w-5 h-5 text-indigo-400" />
+            <span className="text-xs font-black text-indigo-300 uppercase tracking-widest">Protocol 00: Initiation</span>
           </div>
-
-          <div className="bg-white border border-slate-100 rounded-[4rem] p-12 lg:p-20 shadow-2xl relative overflow-hidden group/reader">
-            <div className="absolute top-0 right-0 p-12 opacity-[0.03] pointer-events-none group-hover/reader:rotate-12 transition-transform duration-1000">
-              <Command className="w-64 h-64 text-slate-900" />
-            </div>
-
-            <div className="relative z-10 space-y-10">
-              <div className="space-y-4">
-                <span className="text-[11px] font-black text-indigo-600 uppercase tracking-[0.4em]">Proprietary Training File</span>
-                <h4 className="text-5xl font-black text-slate-900 uppercase tracking-tighter leading-tight max-w-xl">
-                  {day.logicBrief[activeChapter].split(':')[0].replace('CHAPTER ' + (activeChapter + 1), '').trim()}
-                </h4>
-              </div>
-
-              <div className="space-y-8 min-h-[300px]">
-                {day.logicBrief[activeChapter].split(': ')[1]?.split('. ').map((para, pIdx) => (
-                  <p key={pIdx} className="text-xl text-slate-600 leading-relaxed font-medium">
-                    {pIdx === 0 && <span className="float-left text-8xl font-black text-slate-900 leading-[0.7] mr-6 mt-2">{para.trim()[0]}</span>}
-                    {pIdx === 0 ? para.trim().slice(1) : para.trim()}.
-                  </p>
-                )) || <p className="text-xl text-slate-600 leading-relaxed font-medium">{day.logicBrief[activeChapter]}</p>}
-              </div>
-
-              <div className="pt-12 border-t border-slate-100 flex items-center justify-between">
-                <div className="flex gap-4">
-                  <button
-                    onClick={() => setActiveChapter(prev => Math.max(0, prev - 1))}
-                    disabled={activeChapter === 0}
-                    className="p-4 rounded-2xl bg-slate-50 text-slate-400 hover:text-indigo-600 hover:bg-white border border-transparent hover:border-indigo-100 transition-all disabled:opacity-30"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    onClick={() => setActiveChapter(prev => Math.min(day.logicBrief.length - 1, prev + 1))}
-                    disabled={activeChapter === day.logicBrief.length - 1}
-                    className="p-4 rounded-2xl bg-slate-900 text-white hover:bg-indigo-600 transition-all disabled:opacity-30 shadow-xl"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </div>
-                <div className="flex flex-col items-end">
-                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Document Status</span>
-                  <span className="text-[10px] font-bold text-indigo-600 uppercase">Clearance Verified // Page {activeChapter + 1} of {day.logicBrief.length}</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <h2 className="text-5xl font-black tracking-tighter uppercase leading-[0.9]">
+            The Engineering
+            <br />
+            <span className="text-indigo-400">First Principles.</span>
+          </h2>
+          <p className="text-xl text-slate-400 max-w-2xl leading-relaxed font-medium">
+            {day.objective || "Engineering is not about memorizing code. It is about modeling reality within constraints. Master the patterns, and the code will follow."}
+          </p>
         </div>
       </div>
 
-      {/* The Efficiency Index - High Density Grid */}
-      <div className="bg-slate-900 rounded-[5rem] p-16 lg:p-24 text-white relative overflow-hidden shadow-2xl border-4 border-indigo-500/10">
-        <div className="absolute top-0 right-0 p-16 opacity-[0.05] pointer-events-none">
-          <Scale className="w-[500px] h-[500px]" />
-        </div>
-        <div className="relative z-10 space-y-20">
-          <div className="space-y-6 text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-4 bg-white/5 px-8 py-3 rounded-full border border-white/10">
-              <FastForward className="w-5 h-5 text-indigo-400" />
-              <h4 className="text-xs font-black uppercase tracking-[0.4em] text-indigo-400">The Efficiency Index</h4>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {(day.logicalOverview || []).map((point, i) => (
+          <div key={i} className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:bg-white hover:shadow-xl transition-all duration-500 group">
+            <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-200 mb-6 group-hover:scale-110 transition-transform">
+              <span className="text-xl font-black text-slate-300 group-hover:text-indigo-500 transition-colors">0{i + 1}</span>
             </div>
-            <p className="text-xl text-slate-400 font-bold leading-relaxed">
-              Mastering the <span className="text-white italic">Geometry of Growth</span>. As data approaches infinity, logic determines the fate of the system.
-            </p>
+            <p className="text-lg font-bold text-slate-700 leading-relaxed">{point}</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {[
-              { t: 'O(1)', l: 'The Vault', d: 'Constant time access. Irrespective of scaling.', c: 'indigo', icon: <Target className="w-6 h-6" /> },
-              { t: 'O(log N)', l: 'The Sniper', d: 'Logarithmic reduction. The power of Divide & Conquer.', c: 'emerald', icon: <Zap className="w-6 h-6" /> },
-              { t: 'O(N)', l: 'The Grunt', d: 'Linear scales. Reliable but bound by input size.', c: 'amber', icon: <ShieldCheck className="w-6 h-6" /> },
-              { t: 'O(N²)', l: 'The Nightmare', d: 'Quadratic explosion. Catastrophic at elite scales.', c: 'rose', icon: <AlertTriangle className="w-6 h-6" /> }
-            ].map((item, i) => (
-              <div key={i} className={`group relative overflow-hidden p-10 rounded-[3rem] bg-${item.c}-500/5 border border-${item.c}-500/10 hover:border-${item.c}-500/30 transition-all duration-500 hover:-translate-y-2`}>
-                <div className="relative z-10 space-y-6">
-                  <div className={`w-12 h-12 rounded-2xl bg-${item.c}-500/20 flex items-center justify-center text-${item.c}-400 group-hover:scale-110 transition-transform duration-500`}>
-                    {item.icon}
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="text-4xl font-black text-white tracking-tighter leading-none">{item.t}</h3>
-                    <p className={`text-${item.c}-400 font-black uppercase tracking-widest text-[9px]`}>{item.l}</p>
-                    <p className="text-slate-500 text-sm font-medium leading-snug pt-2">{item.d}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
 };
 
-export const TodayMission: React.FC<TodayMissionProps> = ({
+export const DailyModule: React.FC<DailyModuleProps> = ({
   day,
   isCompleted,
   activeSubtask,
@@ -254,9 +152,9 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
 
   const subtasks = [
     {
-      title: day.day === 0 ? "Manuscript" : "Tactical Briefing",
+      title: day.day === 0 ? "Manuscript" : "Technical Briefing",
       time: "15 min",
-      todo: day.day === 0 ? "Study the Knowledge Manuscript." : "Infiltrate the pattern logic and mental models.",
+      todo: day.day === 0 ? "Study the Knowledge Manuscript." : "Master the pattern logic and mental models.",
       content: (
         <div className="space-y-8 animate-in fade-in duration-500 pb-10">
           {day.day === 0 ? (
@@ -270,7 +168,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-px bg-indigo-500/30" />
-                      <p className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.3em]">Neural Objectives</p>
+                      <p className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.3em]">Learning Objectives</p>
                     </div>
                     <div className="grid gap-4">
                       {(day.strategicObjectives || []).map((obj, i) => (
@@ -292,10 +190,10 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-px bg-slate-200" />
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Logic Infiltration</p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Logical Overview</p>
                     </div>
                     <div className="space-y-4">
-                      {(day.logicBrief || []).map((point, i) => (
+                      {(day.logicalOverview || []).map((point, i) => (
                         <div key={i} className="flex gap-6 p-7 bg-slate-50 border border-slate-100 rounded-[2.5rem] group hover:bg-white hover:border-indigo-100 hover:shadow-xl transition-all duration-500">
                           <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shrink-0 group-hover:border-indigo-200 shadow-sm transition-all duration-500 group-hover:rotate-[360deg]">
                             <CheckCircle2 className="w-6 h-6 text-indigo-500" />
@@ -319,9 +217,9 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                 <div className="flex items-center justify-between border-b border-indigo-500/20 pb-8 relative z-10">
                   <div className="flex items-center gap-5">
                     <ShieldCheck className="w-8 h-8 text-indigo-400" />
-                    <h4 className="text-lg font-black text-indigo-400 uppercase tracking-[0.4em]">Interview Intelligence Briefing</h4>
+                    <h4 className="text-lg font-black text-indigo-400 uppercase tracking-[0.4em]">Interview Success Tips</h4>
                   </div>
-                  <span className="text-[10px] font-black text-indigo-500/50 uppercase tracking-widest px-4 py-1 border border-indigo-500/20 rounded-full bg-indigo-500/5">Operational Data Sync</span>
+                  <span className="text-[10px] font-black text-indigo-500/50 uppercase tracking-widest px-4 py-1 border border-indigo-500/20 rounded-full bg-indigo-500/5">Key Insights</span>
                 </div>
                 <div className="grid grid-cols-1 gap-8 relative z-10 w-full">
                   {(day.interviewTips || []).map((tip, i) => (
@@ -340,7 +238,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
       ),
     },
     {
-      title: day.day === 0 ? "Memory Visualizer" : "Systems Core",
+      title: day.day === 0 ? "Memory Visualizer" : "Core Patterns",
       time: "15 min",
       todo: day.day === 0 ? "Visualize memory growth curves." : "Reconstruct the pattern's boilerplate from memory.",
       content: (
@@ -367,9 +265,9 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
       ),
     },
     {
-      title: "Live Fire",
+      title: "Practical Application",
       time: "60 min",
-      todo: "Apply the weapon in high-stakes combat scenarios.",
+      todo: "Apply the topic in real-world engineering scenarios.",
       content: (
         <div className="grid grid-cols-1 gap-5 animate-in fade-in duration-500 pb-10">
           {day.day !== 0 ? (
@@ -392,12 +290,12 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                     {completedProblems.includes(prob.id) ? (
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                        <span className="text-[9px] font-black text-emerald-600 uppercase tracking-widest">Protocol Verified</span>
+                        <span className="text-[9px] font-black text-emerald-600 uppercase tracking-widest">Problem Solved</span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2">
                         <CircleDashed className="w-4 h-4 text-slate-300 animate-spin-slow" />
-                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Neural Sync Pending</span>
+                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Status Pending</span>
                       </div>
                     )}
                   </div>
@@ -433,7 +331,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                           >
                             {prob.difficulty} Level
                           </span>
-                          <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest italic">Target Protocol 0{problemIdx + 1}</span>
+                          <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest italic">Problem 0{problemIdx + 1}</span>
                         </div>
                       </div>
                     </div>
@@ -458,7 +356,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                         <div className="lg:col-span-12 space-y-6">
                           <div className="flex items-center gap-3">
                             <Eye className="w-4 h-4 text-indigo-500" />
-                            <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Operational Objectives</p>
+                            <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Problem Description</p>
                           </div>
                           <div className="text-lg font-bold text-slate-600 leading-relaxed bg-slate-50/50 p-10 rounded-[2.5rem] border border-slate-100 shadow-inner italic">
                             "{prob.description}"
@@ -469,7 +367,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                           <div className="space-y-4">
                             <div className="flex items-center gap-3">
                               <ExternalLink className="w-4 h-4 text-slate-400" />
-                              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Deployment</p>
+                              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Platform Link</p>
                             </div>
                             <a
                               href={prob.link || '#'}
@@ -477,7 +375,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                               rel="noopener noreferrer"
                               className="group/link flex items-center justify-between p-8 bg-slate-900 rounded-[2.5rem] shadow-xl hover:bg-slate-800 transition-all"
                             >
-                              <span className="text-sm font-black text-white uppercase tracking-widest">Access LeetCode Arsenal</span>
+                              <span className="text-sm font-black text-white uppercase tracking-widest">Open LeetCode Problem</span>
                               <ArrowRight className="w-5 h-5 text-indigo-400 group-hover/link:translate-x-2 transition-transform" />
                             </a>
                           </div>
@@ -490,14 +388,14 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                                 : 'bg-indigo-600 text-white hover:bg-indigo-500 shadow-2xl shadow-indigo-600/20'
                                 }`}
                             >
-                              <Target className="w-5 h-5" /> {completedProblems.includes(prob.id) ? 'Sector Secured' : 'Execute Protocol'}
+                              <Target className="w-5 h-5" /> {completedProblems.includes(prob.id) ? 'Problem Solved' : 'Solve Problem'}
                             </button>
                             <button
                               onClick={() => setShowSolution(showSolution === prob.id ? null : prob.id)}
                               className={`flex-1 flex items-center justify-center gap-4 py-6 rounded-[2rem] text-[10px] font-black uppercase tracking-widest transition-all border ${showSolution === prob.id ? 'bg-slate-100 border-slate-200 text-slate-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                                 }`}
                             >
-                              <Zap className="w-5 h-5" /> {showSolution === prob.id ? 'Hide Solution' : 'Infiltrate Logic'}
+                              <Zap className="w-5 h-5" /> {showSolution === prob.id ? 'Hide Solution' : 'View Solution'}
                             </button>
                           </div>
                         </div>
@@ -508,22 +406,22 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                   <Terminal className="w-4 h-4 text-indigo-500" />
-                                  <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Neural Blueprint</p>
+                                  <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Solution Code</p>
                                 </div>
-                                <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest">Encrypted Data</span>
+                                <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest">Hidden Content</span>
                               </div>
                               <div className="relative group/code">
                                 <div className="absolute inset-0 bg-indigo-500/5 blur-3xl rounded-full opacity-0 group-hover/code:opacity-100 transition-opacity" />
                                 <pre className="relative z-10 bg-slate-900 p-10 rounded-[2.5rem] text-sm text-indigo-100 overflow-x-auto font-mono leading-relaxed shadow-2xl border border-indigo-500/20 scrollbar-thin scrollbar-thumb-indigo-500/20 max-h-[400px]">
-                                  <code>{prob.solution || '# Neural Lock phase.\n# Pattern reconstruction protocol...\n# Accessing memory...'}</code>
+                                  <code>{prob.solution || '# Solution code unavailable.\n# Please solve manually first.'}</code>
                                 </pre>
                               </div>
                             </div>
                           ) : (
                             <div className="h-full min-h-[200px] flex flex-col items-center justify-center text-center p-10 bg-slate-50 border border-dashed border-slate-200 rounded-[2.5rem] opacity-60">
                               <ShieldAlert className="w-12 h-12 text-slate-300 mb-4" />
-                              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Logic Reveal Locked</p>
-                              <p className="text-[10px] text-slate-300 font-bold mt-1 max-w-[160px]">Attempt the problem manually before infiltrating master logic.</p>
+                              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Solution Locked</p>
+                              <p className="text-[10px] text-slate-300 font-bold mt-1 max-w-[160px]">Attempt the problem manually before viewing the solution.</p>
                             </div>
                           )}
                         </div>
@@ -543,7 +441,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
       ),
     },
     {
-      title: "Neural Mastery",
+      title: "Concept Mastery",
       time: "30 min",
       todo: "Test your mental recall. Spaced repetition phase.",
       content: (
@@ -555,7 +453,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
             <div className="space-y-2">
               <h4 className="text-2xl font-black text-white uppercase tracking-tighter">Anki Mastery Deck</h4>
               <p className="text-sm text-slate-400 font-medium max-w-md leading-relaxed">
-                Neural Spaced Repetition protocol. Can you explain the logic without looking at code? Flashcards are now clear of diagnostics.
+                Spaced Repetition Review. Can you explain the logic without looking at code? Flashcards are now clear of diagnostics.
               </p>
             </div>
           </div>
@@ -574,13 +472,13 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
       ),
     },
     {
-      title: "Neural Interrogation",
+      title: "Knowledge Assessment",
       time: "15 min",
       todo: "Test logical understanding through diagnostic interrogation.",
       content: (
         <div className="space-y-6 animate-in fade-in duration-500">
           {day.mcqs && day.mcqs.length > 0 ? (
-            <NeuralInterrogation questions={day.mcqs} onComplete={() => onSubtaskChange(4)} onScoreUpdate={onMCQScoreUpdate} />
+            <Quiz questions={day.mcqs} onComplete={() => onSubtaskChange(4)} onScoreUpdate={onMCQScoreUpdate} />
           ) : (
             <div className="text-center py-20 bg-slate-50 rounded-[3rem] border border-dashed border-slate-200">
               <ShieldAlert className="w-12 h-12 text-slate-300 mx-auto mb-4" />
@@ -629,7 +527,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 border border-indigo-100 rounded-full">
                 <div className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse" />
-                <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Active Directive</span>
+                <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Active Step</span>
               </div>
               <h3 className="text-4xl lg:text-5xl font-black text-slate-900 flex items-center gap-5 uppercase tracking-tighter leading-none">
                 <span className="w-14 h-14 rounded-3xl bg-slate-900 text-white text-xl flex items-center justify-center shadow-2xl">0{activeSubtask + 1}</span>
@@ -658,7 +556,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
           <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-3">
             {isCompleted ? (
               <span className="text-emerald-00 flex items-center gap-2 bg-emerald-50 px-5 py-3 rounded-2xl border border-emerald-100">
-                <ShieldCheck className="w-5 h-5" /> Protocol Verified
+                <ShieldCheck className="w-5 h-5" /> Module Complete
               </span>
             ) : (
               <span className="flex items-center gap-3 px-5 py-3 bg-slate-50 rounded-2xl border border-slate-100">
@@ -681,7 +579,7 @@ export const TodayMission: React.FC<TodayMissionProps> = ({
                 className={`flex items-center gap-4 px-14 py-5 rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest transition-all ${isCompleted ? 'bg-emerald-600 text-white shadow-xl hover:bg-emerald-700' : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-2xl shadow-indigo-600/40'
                   }`}
               >
-                {isCompleted ? 'Protocol Verified - Next Day' : 'Conclude Mission Day'}
+                {isCompleted ? 'Module Completed - Next Day' : 'Conclude Module'}
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}

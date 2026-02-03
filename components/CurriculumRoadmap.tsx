@@ -14,11 +14,11 @@ import {
   ArrowRight
 } from 'lucide-react';
 
-export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: number) => void }> = ({ onBack, onNavigate }) => {
+export const CurriculumRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: number) => void }> = ({ onBack, onNavigate }) => {
   const phases = [
     {
       id: "P1",
-      title: "Linear Warfare",
+      title: "Linear Data Structures",
       days: "1-7",
       startDay: 1,
       icon: <Target className="w-6 h-6" />,
@@ -27,7 +27,7 @@ export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: n
     },
     {
       id: "P2",
-      title: "Non-Linear Domination",
+      title: "Non-Linear Data Structures",
       days: "8-14",
       startDay: 8,
       icon: <Network className="w-6 h-6" />,
@@ -36,7 +36,7 @@ export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: n
     },
     {
       id: "P3",
-      title: "The Great Filter",
+      title: "Advanced Algorithms",
       days: "15-21",
       startDay: 15,
       icon: <Sword className="w-6 h-6" />,
@@ -45,16 +45,16 @@ export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: n
     },
     {
       id: "P4",
-      title: "The CP Arsenal",
+      title: "Specialized Techniques",
       days: "22-28",
       startDay: 22,
       icon: <Zap className="w-6 h-6" />,
       skills: ["Combinatorics", "Modular Math", "Number Theory", "Greedy Proofs", "Bit Manipulation"],
-      description: "Switch from Interview prep to Competitive Programming weapons. Build mathematical maturity."
+      description: "Switch from Interview prep to Competitive Programming techniques. Build mathematical maturity."
     },
     {
       id: "P5",
-      title: "Simulation & Aura",
+      title: "Interview Simulation",
       days: "29-30",
       startDay: 29,
       icon: <Trophy className="w-6 h-6" />,
@@ -69,11 +69,11 @@ export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: n
       <div className="text-center space-y-6 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-3 px-6 py-2 bg-indigo-50 border border-indigo-100 rounded-full text-indigo-600">
           <Map className="w-4 h-4" />
-          <span className="text-[11px] font-black uppercase tracking-widest">Protocol Strategic Roadmap</span>
+          <span className="text-[11px] font-black uppercase tracking-widest">Curriculum Roadmap</span>
         </div>
-        <h2 className="text-5xl font-black text-slate-900 tracking-tighter leading-none">THE 30-DAY TRANSFORMATION</h2>
+        <h2 className="text-5xl font-black text-slate-900 tracking-tighter leading-none">THE 30-DAY ENGINEERING TRANSFORMATION</h2>
         <p className="text-lg text-slate-500 font-medium leading-relaxed">
-          From struggling with Mediums to solving Hards by intuition. This roadmap isn't about memorizing problems—it's about building a <span className="text-indigo-600 font-bold italic">weapons factory</span> in your mind.
+          From struggling with Mediums to solving Hards by intuition. This roadmap isn't about memorizing problems—it's about building a <span className="text-indigo-600 font-bold italic">problem-solving engine</span> in your mind.
         </p>
       </div>
 
@@ -103,7 +103,7 @@ export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: n
               </div>
 
               <div className="space-y-3 pt-4">
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Key Arsenal Upgrades</p>
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Key Skills</p>
                 <div className="flex flex-wrap gap-2">
                   {phase.skills.map((skill, i) => (
                     <span key={i} className="px-3 py-1 bg-slate-50 border border-slate-100 rounded-lg text-[10px] font-bold text-slate-600">
@@ -121,11 +121,11 @@ export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: n
           <div className="absolute top-0 right-0 p-10 opacity-10">
             <Sparkles className="w-20 h-20" />
           </div>
-          <h3 className="text-2xl font-black uppercase tracking-tighter mb-4 text-indigo-400">Final Outcome</h3>
+          <h3 className="text-2xl font-black uppercase tracking-tighter mb-4 text-indigo-400">Learning Outcomes</h3>
           <ul className="space-y-4">
             <li className="flex gap-3 items-start">
               <Shield className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
-              <p className="text-sm font-bold text-indigo-100">Pass FAANG screens with effortless "Aura".</p>
+              <p className="text-sm font-bold text-indigo-100">Pass FAANG screens with confidence.</p>
             </li>
             <li className="flex gap-3 items-start">
               <Code className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
@@ -144,7 +144,7 @@ export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: n
         <div className="bg-indigo-600 rounded-[4rem] p-16 text-white text-center space-y-8 shadow-2xl shadow-indigo-600/20">
           <h3 className="text-3xl font-black uppercase tracking-tighter">Day 31: How you will see yourself</h3>
           <p className="text-lg text-indigo-100 font-medium leading-relaxed opacity-90">
-            "By the end of this protocol, you won't just 'know' DSA. You will have developed <span className="italic">algorithmic intuition</span>.
+            "By the end of this course, you won't just 'know' DSA. You will have developed <span className="italic">algorithmic intuition</span>.
             When you see a problem, your mind will automatically flicker through patterns: 'This is sliding window + hashmap', 'This is topological sort with a greedy twist'.
             You will solve problems not by recall, but by <span className="underline decoration-indigo-300 underline-offset-4">reconstruction</span>."
           </p>
@@ -171,7 +171,7 @@ export const StrategyRoadmap: React.FC<{ onBack: () => void; onNavigate: (day: n
             onClick={onBack}
             className="group inline-flex items-center gap-3 px-10 py-5 bg-slate-900 text-white rounded-[2rem] text-sm font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl"
           >
-            Start the Mission <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            Start Learning <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
       </div>

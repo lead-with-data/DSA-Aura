@@ -124,7 +124,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
                     <div className="relative z-10 space-y-4">
                         <div className={`inline-flex items-center gap-2 px-4 py-1.5 ${stats.rankInfo.bg} border ${stats.rankInfo.border} rounded-full`}>
                             <ShieldCheck className={`w-4 h-4 bg-gradient-to-br ${stats.rankInfo.color} bg-clip-text text-transparent`} />
-                            <span className={`text-[10px] font-black uppercase tracking-[0.2em] bg-gradient-to-r ${stats.rankInfo.color} bg-clip-text text-transparent`}>Active Signature Verified</span>
+                            <span className={`text-[10px] font-black uppercase tracking-[0.2em] bg-gradient-to-r ${stats.rankInfo.color} bg-clip-text text-transparent`}>Active User Verified</span>
                         </div>
                         <h2 className="text-5xl font-black tracking-tighter uppercase leading-none">
                             Aura Level {stats.auraLevel}
@@ -136,7 +136,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
 
                     <div className="relative z-10 space-y-3">
                         <div className="flex justify-between items-end">
-                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Protocol Completion</span>
+                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Course Completion</span>
                             <span className="text-2xl font-black">{stats.percentage}%</span>
                         </div>
                         <div className="h-4 bg-white/5 rounded-full overflow-hidden border border-white/10 p-1">
@@ -154,7 +154,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
                     </div>
                     <div className="space-y-1">
                         <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Total Progress</span>
-                        <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tighter leading-none">The Body Count</h3>
+                        <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tighter leading-none">Summary Stats</h3>
                     </div>
                     <div className="space-y-6">
                         <div className="flex items-center gap-4">
@@ -172,7 +172,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
                             </div>
                             <div>
                                 <p className="text-2xl font-black text-slate-900">{stats.completedMissions}</p>
-                                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Missions Mastered</p>
+                                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Missions Completed</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-4">
@@ -190,7 +190,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
                             </div>
                             <div>
                                 <p className="text-2xl font-black text-slate-900">{stats.totalMcqCorrect}</p>
-                                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Interrogations Won</p>
+                                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Quizzes Passed</p>
                             </div>
                         </div>
                     </div>
@@ -205,7 +205,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
                     </div>
                     <div>
                         <p className="text-xl font-black text-slate-900">{stats.overtimeRatio}%</p>
-                        <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Overtime Friction</p>
+                        <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Overtime Impact</p>
                     </div>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-[2.5rem] p-8 shadow-sm flex items-center gap-6">
@@ -214,7 +214,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
                     </div>
                     <div>
                         <p className="text-xl font-black text-slate-900">{progress.totalSkips}</p>
-                        <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Tactical Skips</p>
+                        <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Skipped Topics</p>
                     </div>
                 </div>
                 <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 shadow-sm flex items-center gap-6 text-white overflow-hidden relative">
@@ -232,8 +232,8 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
             <div className="space-y-8">
                 <div className="flex items-center justify-between px-4">
                     <div className="space-y-1">
-                        <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tighter">Pattern Mastery</h3>
-                        <p className="text-xs text-slate-400 font-bold tracking-widest uppercase italic">Breaking the entropy of each domain.</p>
+                        <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tighter">Pattern Proficiency</h3>
+                        <p className="text-xs text-slate-400 font-bold tracking-widest uppercase italic">Mastering key concepts in each domain.</p>
                     </div>
                     <CircleDashed className="w-6 h-6 text-indigo-200" />
                 </div>
@@ -251,7 +251,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ prog
                                 </div>
                                 <div className="text-right">
                                     <span className="text-2xl font-black text-slate-900">{cat.percent}%</span>
-                                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Mastery</p>
+                                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Proficiency</p>
                                 </div>
                             </div>
 

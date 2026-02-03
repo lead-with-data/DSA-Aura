@@ -3,9 +3,9 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { CURRICULUM } from './constants';
 import { api } from './lib/api';
 import { LandingPage } from './components/LandingPage';
-import { TodayMission } from './components/TodayMission';
+import { DailyModule } from './components/DailyModule';
 import { RitualTimer } from './components/RitualTimer';
-import { StrategyRoadmap } from './components/StrategyRoadmap';
+import { CurriculumRoadmap } from './components/CurriculumRoadmap';
 import { PerformanceDashboard } from './components/PerformanceDashboard';
 import { Auth } from './components/Auth';
 import { AdminDashboard } from './components/AdminDashboard';
@@ -273,22 +273,22 @@ const App: React.FC = () => {
             <ShieldCheck className="w-10 h-10 text-indigo-400" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">Initialize Protocol</h1>
+            <h1 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">Start Course</h1>
             <p className="text-slate-500 font-medium leading-relaxed">
-              "System ready for {currentUser.username}. Prepare for 31 days of inevitable growth."
+              "Welcome back, {currentUser.username}. Prepare for 31 days of professional growth."
             </p>
           </div>
           <button
             onClick={startProtocol}
             className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-5 rounded-3xl transition-all shadow-2xl shadow-slate-900/20 text-xl"
           >
-            Initiate Training
+            Initiate Course
           </button>
           <button
             onClick={handleLogout}
             className="text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-rose-500 transition-colors"
           >
-            Switch Identity
+            Switch Account
           </button>
         </div>
       </div>
@@ -389,7 +389,7 @@ const App: React.FC = () => {
                 <button
                   onClick={handleLogout}
                   className="p-2 text-slate-300 hover:text-rose-500 transition-colors"
-                  title="Logout Operative"
+                  title="Logout User"
                 >
                   <LogOut className="w-5 h-5" />
                 </button>
@@ -401,7 +401,7 @@ const App: React.FC = () => {
             {showDashboard ? (
               <PerformanceDashboard progress={progress} onNavigate={navigateToDay} />
             ) : showRoadmap ? (
-              <StrategyRoadmap onBack={() => setShowRoadmap(false)} onNavigate={navigateToDay} />
+              <CurriculumRoadmap onBack={() => setShowRoadmap(false)} onNavigate={navigateToDay} />
             ) : (
               <div className="space-y-12">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-12 border-b border-slate-100 relative">
@@ -425,7 +425,7 @@ const App: React.FC = () => {
                       {activeDayNumber !== currentDayInProtocol && (
                         <button
                           onClick={() => setViewingDay(null)}
-                          className="mt-4 px-4 py-1.5 text-[9px] font-black uppercase rounded-lg border border-indigo-100 text-indigo-500 hover:bg-indigo-50 transition-all flex items-center gap-2 w-fit"
+                          className="mt-4 px-4 py-1.5 text-[9px] font-black uppercase rounded-lg border border-indigo-100 text-indigo-500 hover:bg-indigo-500 transition-all flex items-center gap-2 w-fit"
                         >
                           <RotateCcw size={10} /> Return to Current Module
                         </button>
@@ -456,7 +456,7 @@ const App: React.FC = () => {
                   </div>
                 </div>
 
-                <TodayMission
+                <DailyModule
                   day={activeDayData}
                   activeSubtask={timerStageIndex}
                   onSubtaskChange={setTimerStageIndex}

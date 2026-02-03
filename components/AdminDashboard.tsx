@@ -34,7 +34,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBack }) => {
             await api.deleteUser(token, userId);
             setUsers(users.filter(u => u.id !== userId));
         } catch (err: any) {
-            alert(err.message || 'Purge failed');
+            alert(err.message || 'Delete failed');
         }
     };
 
@@ -124,7 +124,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBack }) => {
                                 </div>
                             ) : (
                                 <div className="flex-1 px-10 text-center">
-                                    <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest italic">Account Pending Initialization</p>
+                                    <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest italic">Account Not Started</p>
                                 </div>
                             )}
 

@@ -6,7 +6,7 @@ export const RITUAL_STAGES: RitualStage[] = [
   { stage: TimerStage.TEMPLATE, duration: 15, description: 'Write the template from memory. Blind reconstruction.' },
   { stage: TimerStage.EXECUTION, duration: 60, description: 'Solve 2-3 core problems. If stuck >20m, look at solution, then rewrite from scratch.' },
   { stage: TimerStage.ANKI, duration: 30, description: 'Flashcards for pattern logic. Focus on "why", not just "how".' },
-  { stage: TimerStage.INTERROGATION, duration: 15, description: 'Neural diagnostic verification. Final mastery check.' },
+  { stage: TimerStage.ASSESSMENT, duration: 15, description: 'Neural diagnostic verification. Final mastery check.' },
 ];
 
 export const CURRICULUM: Day[] = [
@@ -17,7 +17,7 @@ export const CURRICULUM: Day[] = [
     phase: 'Orientation',
     goal: 'Establishing core mental models for computational efficiency and problem-solving architecture.',
     cpTranslation: 'Foundations of Computational Efficiency',
-    logicBrief: [
+    logicalOverview: [
       `CHAPTER 1: THE DATA-ALGORITHM DUALITY. Software engineering is primarily the management of information. Data Structures define how we organize information (the nouns), and Algorithms define how we process it (the verbs). At scale, logical efficiency becomes the primary constraint of a system. Mastering these patterns allows you to manage information entropy in complex systems.`,
       `CHAPTER 2: MEMORY HIERARCHY & LATENCY. Before optimizing, you must Understand the hardware constraints. Memory is either contiguous (Arrays) or non-contiguous (Linked Lists). Contiguous memory offers O(1) random access but O(N) insertion/deletion. Non-contiguous memory allows flexible insertion but requires O(N) traversal. Our goal is to select the structure that minimizes CPU cycles for the required operation.`,
       `CHAPTER 3: COMPUTATIONAL COMPLEXITY (BIG O). Big O notation describes the growth rate of an algorithm relative to input size. O(1) is constant, O(log N) is logarithmic (halving the search space), O(N) is linear, and O(N²) is quadratic. In production environments, understanding these curves allows you to predict system performance and prevent scaling bottlenecks.`,
@@ -88,7 +88,7 @@ export const CURRICULUM: Day[] = [
     phase: 'Phase 1',
     goal: 'Leveraging auxiliary space to achieve O(1) time complexity.',
     cpTranslation: 'Frequency arrays and hash-based lookups',
-    logicBrief: [
+    logicalOverview: [
       "Utilize key-value pairs to store and retrieve data in constant time O(1).",
       "Frequency tracking: Counting occurrences of elements to solve existence problems.",
       "Complements: Calculate (Target - Current) and check for existence to eliminate nested loops."
@@ -149,7 +149,7 @@ export const CURRICULUM: Day[] = [
     phase: 'Phase 1',
     goal: 'Linear traversal with O(1) space',
     cpTranslation: 'Standard CP technique for sorted search spaces',
-    logicBrief: [
+    logicalOverview: [
       "Exploit sorting to narrow down the search space using two indices (L, R).",
       "Collision Pattern: One at start, one at end. Move towards center based on condition.",
       "Chase Pattern: Fast and slow pointers moving at different speeds (Cycle detection)."
@@ -180,7 +180,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 3, topic: 'Sliding Window (Fixed)', category: 'Sliding Window', phase: 'Phase 1', goal: 'O(N) operations on subarrays',
     cpTranslation: 'Optimizing nested loops for range queries',
-    logicBrief: ['Maintain a window of size K.', 'Slide window right: Add new element, remove old element.', 'Avoid re-calculating the inner sum/product.'],
+    logicalOverview: ['Maintain a window of size K.', 'Slide window right: Add new element, remove old element.', 'Avoid re-calculating the inner sum/product.'],
     strategicObjectives: ['Identify fixed subarray size problems.', 'Master the add/remove content pattern.'],
     interviewTips: ['Mention O(1) update step vs O(K) re-calculation.'],
     ankiQuestions: [], problems: [
@@ -194,7 +194,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 4, topic: 'Sliding Window (Dynamic)', category: 'Sliding Window', phase: 'Phase 1', goal: 'Variable size window based on constraints',
     cpTranslation: 'Tow pointers moving in same direction',
-    logicBrief: ['Expand R until condition breaks.', 'Contract L until condition is valid again.', 'Update answer at every valid state.'],
+    logicalOverview: ['Expand R until condition breaks.', 'Contract L until condition is valid again.', 'Update answer at every valid state.'],
     strategicObjectives: ['Handling valid/invalid states.', 'Minimum window logic.'],
     interviewTips: ['Explain why it is O(N) despite nested while loop (L and R move at most N times).'],
     ankiQuestions: [], problems: [
@@ -208,7 +208,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 5, topic: 'The Stack', category: 'Stacks', phase: 'Phase 1', goal: 'LIFO (Last In First Out) Logic',
     cpTranslation: 'Processing nested structures or tracking "latest" state',
-    logicBrief: ['Use list as stack: append() and pop().', 'Matching brackets/tags.', 'Backtracking state history.'],
+    logicalOverview: ['Use list as stack: append() and pop().', 'Matching brackets/tags.', 'Backtracking state history.'],
     strategicObjectives: ['Recognize nested dependency problems.', 'Valid Parentheses pattern.'],
     interviewTips: ['Stack is O(N) space, O(1) push/pop.'],
     ankiQuestions: [], problems: [
@@ -222,7 +222,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 6, topic: 'Monotonic Stack', category: 'Stacks', phase: 'Phase 1', goal: 'Find Next Greater/Smaller Element',
     cpTranslation: 'Optimizing O(N^2) search for nearest values',
-    logicBrief: ['Maintain a stack that is always increasing or decreasing.', 'When a new element breaks the order, process elements from stack.', 'Solves "next greater element" in O(N).'],
+    logicalOverview: ['Maintain a stack that is always increasing or decreasing.', 'When a new element breaks the order, process elements from stack.', 'Solves "next greater element" in O(N).'],
     strategicObjectives: ['Visualize the "waiting" elements in stack.', 'Trapping Rain Water logic.'],
     interviewTips: ['Explain how every element is pushed and popped exactly once <=> O(N).'],
     ankiQuestions: [], problems: [
@@ -236,7 +236,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 7, topic: 'Binary Search', category: 'Binary Search', phase: 'Phase 1', goal: 'Logarithmic Search in Sorted Space',
     cpTranslation: 'Divide and Conquer on search space',
-    logicBrief: ['Sorted requirement.', 'Calculate mid. Decide Left or Right.', 'Handle loop termination carefully (L <= R).'],
+    logicalOverview: ['Sorted requirement.', 'Calculate mid. Decide Left or Right.', 'Handle loop termination carefully (L <= R).'],
     strategicObjectives: ['Standard Binary Search.', 'Finding boundaries (first/last occurrence).'],
     interviewTips: ['Always clarify duplicates handling.'],
     ankiQuestions: [], problems: [
@@ -250,7 +250,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 8, topic: 'Binary Search on Answer', category: 'Binary Search', phase: 'Phase 2', goal: 'Search over a range of possible values',
     cpTranslation: 'Minimizing max, Maximizing min problems',
-    logicBrief: ['Search space is not an array, but a range of integers.', 'Check function is monotonic (True then False).', 'Find the boundary.'],
+    logicalOverview: ['Search space is not an array, but a range of integers.', 'Check function is monotonic (True then False).', 'Find the boundary.'],
     strategicObjectives: ['Koko Eating Bananas.', 'Capacity problems.'],
     interviewTips: ['Identify when the answer range is monotonic.'],
     ankiQuestions: [], problems: [
@@ -264,7 +264,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 9, topic: 'Linked Lists (Manipulation)', category: 'Linked Lists', phase: 'Phase 2', goal: 'Pointer gymnastics',
     cpTranslation: 'Not common in CP, strictly for interviews',
-    logicBrief: ['Reversing a list.', 'Merging sorted lists.', 'Floyd’s Cycle Detection.'],
+    logicalOverview: ['Reversing a list.', 'Merging sorted lists.', 'Floyd’s Cycle Detection.'],
     strategicObjectives: ['Reverse Linked List.', 'Merge Two Sorted Lists.'],
     interviewTips: ['Draw the pointers!'],
     ankiQuestions: [], problems: [
@@ -278,7 +278,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 10, topic: 'Linked Lists (Pointers)', category: 'Linked Lists', phase: 'Phase 2', goal: 'Complex Structure Management',
     cpTranslation: 'System design micro-patterns',
-    logicBrief: ['Fast & Slow pointers (Middle of list).', 'Deep Copy with Random Pointer.', 'LRU Cache principles.'],
+    logicalOverview: ['Fast & Slow pointers (Middle of list).', 'Deep Copy with Random Pointer.', 'LRU Cache principles.'],
     strategicObjectives: ['Copy List with Random Pointer.', 'LRU Cache.'],
     interviewTips: ['Hashmap mapping old_node -> new_node used often.'],
     ankiQuestions: [], problems: [
@@ -292,7 +292,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 11, topic: 'Trees (DFS)', category: 'Trees', phase: 'Phase 2', goal: 'Depth First Traversal',
     cpTranslation: 'Recursive problem solving',
-    logicBrief: ['Recursion stack.', 'Inorder (Left-Root-Right).', 'Preorder (Root-Left-Right).', 'Postorder (Left-Right-Root).'],
+    logicalOverview: ['Recursion stack.', 'Inorder (Left-Root-Right).', 'Preorder (Root-Left-Right).', 'Postorder (Left-Right-Root).'],
     strategicObjectives: ['Max Depth.', 'Invert Binary Tree.', 'Diameter.'],
     interviewTips: ['Base case is null node.'],
     ankiQuestions: [], problems: [
@@ -306,7 +306,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 12, topic: 'Trees (BFS)', category: 'Trees', phase: 'Phase 2', goal: 'Level Order Traversal',
     cpTranslation: 'Shortest path on unweighted graphs',
-    logicBrief: ['Use a Queue.', 'Process level by level.', 'Track level size.'],
+    logicalOverview: ['Use a Queue.', 'Process level by level.', 'Track level size.'],
     strategicObjectives: ['Level Order Traversal.', 'Binary Tree Right Side View.'],
     interviewTips: ['Queue stores the current frontier.'],
     ankiQuestions: [], problems: [
@@ -320,7 +320,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 13, topic: 'Binary Search Trees', category: 'Trees', phase: 'Phase 2', goal: 'Ordered Tree Properties',
     cpTranslation: 'Set/Map implementation logic',
-    logicBrief: ['Left < Root < Right.', 'Inorder traversal gives sorted array.', 'Validation logic.'],
+    logicalOverview: ['Left < Root < Right.', 'Inorder traversal gives sorted array.', 'Validation logic.'],
     strategicObjectives: ['Validate BST.', 'Lowest Common Ancestor.', 'Kth Smallest Element.'],
     interviewTips: ['BST properties allow O(h) search.'],
     ankiQuestions: [], problems: [
@@ -334,7 +334,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 14, topic: 'Tries (Prefix Trees)', category: 'Tries', phase: 'Phase 2', goal: 'String Prefix Search',
     cpTranslation: 'Autocomplete systems',
-    logicBrief: ['Tree where edges are characters.', 'Mark end of word.', 'Share common prefixes.'],
+    logicalOverview: ['Tree where edges are characters.', 'Mark end of word.', 'Share common prefixes.'],
     strategicObjectives: ['Implement Trie.', 'Design Add and Search Word.'],
     interviewTips: ['O(L) where L is word length, independent of N words.'],
     ankiQuestions: [], problems: [
@@ -348,7 +348,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 15, topic: 'Heaps / Priority Queues', category: 'Heaps', phase: 'Phase 2', goal: 'Efficient Minimum/Maximum tracking',
     cpTranslation: 'Dijkstra and Event driven simulation',
-    logicBrief: ['Min Heap (Root is smallest).', 'Max Heap.', 'Heapify O(N), Push/Pop O(log N).'],
+    logicalOverview: ['Min Heap (Root is smallest).', 'Max Heap.', 'Heapify O(N), Push/Pop O(log N).'],
     strategicObjectives: ['Kth Largest Element.', 'Last Stone Weight.'],
     interviewTips: ['Find Kth largest? Use Min Heap of size K.'],
     ankiQuestions: [], problems: [
@@ -362,7 +362,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 16, topic: 'Intervals', category: 'Intervals', phase: 'Phase 2', goal: 'Overlapping temporal events',
     cpTranslation: 'Scheduling problems',
-    logicBrief: ['Sort by start time.', 'Merge overlapping intervals.', 'Insert interval logic.'],
+    logicalOverview: ['Sort by start time.', 'Merge overlapping intervals.', 'Insert interval logic.'],
     strategicObjectives: ['Merge Intervals.', 'Non-overlapping Intervals.'],
     interviewTips: ['Sorting is usually the first step.'],
     ankiQuestions: [], problems: [
@@ -376,7 +376,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 17, topic: 'Backtracking (Subsets)', category: 'Backtracking', phase: 'Phase 3', goal: 'Exhaustive Search',
     cpTranslation: 'Brute force optimization',
-    logicBrief: ['Decision Tree visualization.', 'Include/Exclude pattern.', 'Base cases.'],
+    logicalOverview: ['Decision Tree visualization.', 'Include/Exclude pattern.', 'Base cases.'],
     strategicObjectives: ['Subsets.', 'Combination Sum.'],
     interviewTips: ['Time complexity is often exponential (2^N).'],
     ankiQuestions: [], problems: [
@@ -390,7 +390,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 18, topic: 'Backtracking (Permutations)', category: 'Backtracking', phase: 'Phase 3', goal: 'Ordering and Partitioning',
     cpTranslation: 'Combinatorics',
-    logicBrief: ['For loop recursion.', 'Used/Visited array.', 'Palindrome Partitioning.'],
+    logicalOverview: ['For loop recursion.', 'Used/Visited array.', 'Palindrome Partitioning.'],
     strategicObjectives: ['Permutations.', 'Letter Combinations of Phone Number.'],
     interviewTips: ['State space tree is N!.'],
     ankiQuestions: [], problems: [
@@ -404,7 +404,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 19, topic: 'Graphs (BFS/DFS)', category: 'Graphs', phase: 'Phase 3', goal: 'Grid and Adjacency List Traversal',
     cpTranslation: 'Connected components, Flood fill',
-    logicBrief: ['Matrix as Graph.', 'Visited set to avoid cycles.', 'Count Islands.'],
+    logicalOverview: ['Matrix as Graph.', 'Visited set to avoid cycles.', 'Count Islands.'],
     strategicObjectives: ['Number of Islands.', 'Max Area of Island.', 'Clone Graph.'],
     interviewTips: ['BFS for shortest path (unweighted), DFS for existence.'],
     ankiQuestions: [], problems: [
@@ -418,7 +418,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 20, topic: 'Graphs (Topology)', category: 'Graphs', phase: 'Phase 3', goal: 'Directed Acyclic Graphs (DAG)',
     cpTranslation: 'Dependency resolution',
-    logicBrief: ['Topological Sort.', 'Kahn\'s Algorithm (Indegree).', 'Cycle Detection in Directed Graph.'],
+    logicalOverview: ['Topological Sort.', 'Kahn\'s Algorithm (Indegree).', 'Cycle Detection in Directed Graph.'],
     strategicObjectives: ['Course Schedule.', 'Course Schedule II.'],
     interviewTips: ['Detect cycle? DFS with recursion stack or Kahn\'s.'],
     ankiQuestions: [], problems: [
@@ -432,7 +432,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 21, topic: 'Graphs (Union-Find)', category: 'Graphs', phase: 'Phase 3', goal: 'Disjoint Set Union (DSU)',
     cpTranslation: 'Dynamic connectivity',
-    logicBrief: ['Find parent.', 'Union by rank/size.', 'Path compression for O(1) amortized.'],
+    logicalOverview: ['Find parent.', 'Union by rank/size.', 'Path compression for O(1) amortized.'],
     strategicObjectives: ['Redundant Connection.', 'Number of Connected Components.'],
     interviewTips: ['Inverse Ackermann function makes it nearly O(1).'],
     ankiQuestions: [], problems: [
@@ -446,7 +446,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 22, topic: 'Advanced Graphs (Dijkstra)', category: 'Graphs', phase: 'Phase 3', goal: 'Weighted Shortest Path',
     cpTranslation: 'Network routing',
-    logicBrief: ['Priority Queue (Min Heap).', 'Relax edges.', 'Greedy approach.'],
+    logicalOverview: ['Priority Queue (Min Heap).', 'Relax edges.', 'Greedy approach.'],
     strategicObjectives: ['Network Delay Time.', 'Cheapest Flights Within K Stops.'],
     interviewTips: ['Only works with non-negative weights.'],
     ankiQuestions: [], problems: [
@@ -460,7 +460,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 23, topic: 'Advanced Graphs (MST)', category: 'Graphs', phase: 'Phase 3', goal: 'Minimum Spanning Tree',
     cpTranslation: 'Connecting limits',
-    logicBrief: ['Prim\'s Algorithm (like Dijkstra).', 'Kruskal\'s Algorithm (Union-Find).', 'Min Cost to connect points.'],
+    logicalOverview: ['Prim\'s Algorithm (like Dijkstra).', 'Kruskal\'s Algorithm (Union-Find).', 'Min Cost to connect points.'],
     strategicObjectives: ['Min Cost to Connect All Points.'],
     interviewTips: ['Kruskal\'s is easier to implement if you know Union-Find.'],
     ankiQuestions: [], problems: [
@@ -474,7 +474,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 24, topic: 'Math & Geometry', category: 'Math', phase: 'Phase 3', goal: 'Matrix and Num Theory',
     cpTranslation: 'Ad-hoc math',
-    logicBrief: ['Matrix rotation in-place.', 'Spiral traversal.', 'Power function optimization.'],
+    logicalOverview: ['Matrix rotation in-place.', 'Spiral traversal.', 'Power function optimization.'],
     strategicObjectives: ['Rotate Image.', 'Spiral Matrix.', 'Pow(x, n).'],
     interviewTips: ['Look for patterns in indices.'],
     ankiQuestions: [], problems: [
@@ -488,7 +488,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 25, topic: 'DP (1D)', category: 'DP', phase: 'Phase 4', goal: 'Memoization & Tabulation',
     cpTranslation: 'Standard DP',
-    logicBrief: ['Overlapping subproblems.', 'Optimal substructure.', 'Climbing Stairs pattern.'],
+    logicalOverview: ['Overlapping subproblems.', 'Optimal substructure.', 'Climbing Stairs pattern.'],
     strategicObjectives: ['Climbing Stairs.', 'House Robber.', 'Coin Change.'],
     interviewTips: ['Top-down (Memo) is easier to explain. Bottom-up saves space.'],
     ankiQuestions: [], problems: [
@@ -502,7 +502,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 26, topic: 'DP (Palindromes)', category: 'DP', phase: 'Phase 4', goal: 'String Expansion',
     cpTranslation: 'String processing',
-    logicBrief: ['Expand from center.', 'Odd vs Even length centers.', 'Manacher\'s (Advanced).'],
+    logicalOverview: ['Expand from center.', 'Odd vs Even length centers.', 'Manacher\'s (Advanced).'],
     strategicObjectives: ['Longest Palindromic Substring.', 'Palindromic Substrings.'],
     interviewTips: ['O(N^2) is acceptable for these usually.'],
     ankiQuestions: [], problems: [
@@ -516,7 +516,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 27, topic: 'DP (Grid)', category: 'DP', phase: 'Phase 4', goal: '2D Dynamic Programming',
     cpTranslation: 'Grid path counting',
-    logicBrief: ['State is (r, c).', 'Move Right or Down.', 'Sum ways from top and left.'],
+    logicalOverview: ['State is (r, c).', 'Move Right or Down.', 'Sum ways from top and left.'],
     strategicObjectives: ['Unique Paths.', 'Longest Common Subsequence.'],
     interviewTips: ['Space optimization to O(N) row.'],
     ankiQuestions: [], problems: [
@@ -530,7 +530,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 28, topic: 'DP (Subsequences)', category: 'DP', phase: 'Phase 4', goal: 'LCS Pattern',
     cpTranslation: 'String comparison',
-    logicBrief: ['Compare s1[i] and s2[j].', 'Matches -> 1 + diag.', 'Mismatch -> max(left, up).'],
+    logicalOverview: ['Compare s1[i] and s2[j].', 'Matches -> 1 + diag.', 'Mismatch -> max(left, up).'],
     strategicObjectives: ['Longest Common Subsequence.', 'Edit Distance.'],
     interviewTips: ['Grid visualization helps.'],
     ankiQuestions: [], problems: [
@@ -544,7 +544,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 29, topic: 'DP (Knapsack)', category: 'DP', phase: 'Phase 4', goal: 'Subset optimization',
     cpTranslation: 'Resource allocation',
-    logicBrief: ['0/1 Knapsack (Include/Exclude).', 'Unbounded Knapsack (Reuse).', 'Partition Equal Subset Sum.'],
+    logicalOverview: ['0/1 Knapsack (Include/Exclude).', 'Unbounded Knapsack (Reuse).', 'Partition Equal Subset Sum.'],
     strategicObjectives: ['Partition Equal Subset Sum.', 'Coin Change II.'],
     interviewTips: ['Standard knapsack is O(n*capacity).'],
     ankiQuestions: [], problems: [
@@ -558,7 +558,7 @@ export const CURRICULUM: Day[] = [
   {
     day: 30, topic: 'Bit Manipulation', category: 'Bit Manipulation', phase: 'Phase 4', goal: 'Binary Logic',
     cpTranslation: 'Low level optimization',
-    logicBrief: ['XOR properties.', 'Bit shifting.', 'Masking.'],
+    logicalOverview: ['XOR properties.', 'Bit shifting.', 'Masking.'],
     strategicObjectives: ['Single Number.', 'Reverse Bits.', 'Sum of Two Integers.'],
     interviewTips: ['XOR is your best friend (a ^ a = 0).'],
     ankiQuestions: [], problems: [
@@ -571,7 +571,7 @@ export const CURRICULUM: Day[] = [
   }
 ];
 
-export const BIBLE_CHECKLIST = [
+export const CORE_PATTERNS = [
   'HashMap for O(1) lookup & frequency',
   'Two pointers (collision & chase)',
   'Sliding window (fixed & dynamic with hashmap)',

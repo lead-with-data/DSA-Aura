@@ -39,7 +39,7 @@ export interface Day {
   objective?: string; // High-level objective for HUD
   theoryLink?: string;
   templateSnippet?: string;
-  logicBrief?: string[];
+  logicalOverview?: string[];
   strategicObjectives?: string[];
   commonPitfalls?: string[];
   interviewTips?: string[];
@@ -65,7 +65,7 @@ export enum TimerStage {
   TEMPLATE = 'Template Reconstruction',
   EXECUTION = 'Implementation (Problems)',
   ANKI = 'Retention Review',
-  INTERROGATION = 'Final Assessment'
+  ASSESSMENT = 'Knowledge Assessment'
 }
 
 export interface RitualStage {
